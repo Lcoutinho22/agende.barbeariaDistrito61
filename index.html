@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Distrito 6.1 Barbearia | Hub Digital</title>
+    <meta name="description" content="Agende seu horário no Distrito 6.1. Estilo, tradição e a melhor experiência em barbearia.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- PALETA DE CORES "DISTRITO 6.1 INDUSTRIAL" --- */
+        :root {
+            /* Cores extraídas da logo: Cobre, Bronze, Latão, Concreto */
+            --copper-primary: #B87333;   /* Cobre metálico principal */
+            --copper-light: #E8C385;    /* Cobre claro para brilho */
+            --bronze-dark: #8C5E35;     /* Bronze mais escuro */
+            --brass-accent: #D4AF37;    /* Latão para detalhes */
+            
+            --concrete-dark: #1a1a1a;   /* Concreto escuro (fundo dark) */
+            --concrete-light: #f0f0f0;  /* Concreto claro (fundo light) */
+            --text-on-dark: #FFFFFF;
+            --text-on-light: #222222;
+            --silver-muted: #A0A0A0;
+            
+            /* Gradiente Metálico Cobre/Bronze */
+            --copper-gradient: linear-gradient(135deg, var(--bronze-dark), var(--copper-primary) 50%, var(--copper-light));
+            
+            /* DARK THEME (Padrão) */
+            --bg-overlay: rgba(26, 26, 26, 0.95); /* Textura de concreto escuro */
+            --bg-card: rgba(35, 35, 35, 0.92);
+            --text-main: var(--text-on-dark);
+            --text-secondary: var(--silver-muted);
+            
+            --accent-primary: var(--copper-primary); /* Cor de destaque principal: Cobre */
+            --border-glass: rgba(184, 115, 51, 0.3); /* Borda cobre translúcida */
+            --shadow-glass: 0 10px 40px -10px rgba(0, 0, 0, 1);
+            
+            --btn-bg: rgba(255, 255, 255, 0.07);
+            --icon-bg: rgba(184, 115, 51, 0.15);
+            --input-bg: rgba(0, 0, 0, 0.6);
+            --star-color: var(--copper-primary);
+        }
+
+        /* LIGHT THEME */
+        body.light-theme {
+            --bg-overlay: rgba(240, 240, 240, 0.93); /* Textura de concreto claro */
+            --bg-card: rgba(255, 255, 255, 0.96);
+            --text-main: var(--text-on-light);
+            --text-secondary: #555555;
+            --accent-primary: #A0602A; /* Cobre um pouco mais escuro para contraste */
+            --border-glass: rgba(160, 96, 42, 0.25);
+            --btn-bg: rgba(0, 0, 0, 0.06);
+            --icon-bg: rgba(160, 96, 42, 0.1);
+            --input-bg: rgba(245, 245, 245, 1);
+            --star-color: #A0602A;
+        }
+
+        /* RESET & BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; -webkit-tap-highlight-color: transparent; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        a { text-decoration: none !important; color: inherit; }
+
+        body {
+            /* Imagem de fundo de textura de concreto */
+            background-image: url('/Gemini_Generated_Image_ptqa5kptqa5kptqa.png'); 
+            background-size: cover; background-position: center; background-attachment: fixed;
+            min-height: 100vh; display: flex; justify-content: center; align-items: center;
+            color: var(--text-main); padding: 20px 0; overflow-x: hidden; position: relative;
+        }
+        body.light-theme {
+             background-image: url('./Gemini_Generated_Image_ptqa5kptqa5kptqa.png'); /* Concreto claro */
+        }
+        body::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+             z-index: -1; position: fixed;
+        }
+
+        /* CARD PRINCIPAL */
+        .glass-card {
+            width: 100%; max-width: 420px; position: relative;
+            background: var(--bg-card); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-glass); box-shadow: var(--shadow-glass);
+            border-radius: 30px; padding: 40px 20px; text-align: center;
+            overflow: hidden; z-index: 1;
+        }
+
+        .theme-toggle {
+            position: absolute; top: 25px; right: 25px;
+            background: var(--btn-bg); border: 1px solid var(--border-glass);
+            color: var(--accent-primary); width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10;
+        }
+        .theme-toggle:hover {
+            transform: rotate(180deg) scale(1.1);
+            color: var(--text-main); background: var(--accent-primary); border-color: transparent;
+        }
+
+        /* PERFIL */
+        .profile-img {
+            width: 180px; height: 180px; /* Tamanho ajustado para a nova logo */
+            object-fit: cover;
+            border-radius: 50%;
+            /* A nova logo já tem seu próprio fundo/borda, então removemos os estilos anteriores */
+            background: transparent; border: none; box-shadow: none;
+            margin-bottom: 10px; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4));
+            transition: transform 0.5s ease;
+        }
+        .profile-img:hover { transform: scale(1.03) rotate(-1deg); filter: drop-shadow(0 8px 20px rgba(184, 115, 51, 0.5)); }
+        
+        h1 { font-size: 2rem; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0px; color: var(--text-main); line-height: 1; 
+             background: var(--copper-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; /* Efeito metálico no texto */
+        }
+        h2 { font-size: 0.9rem; font-weight: 700; color: var(--accent-primary); letter-spacing: 5px; text-transform: uppercase; margin-bottom: 15px; margin-top: 8px; }
+        .bio-text { font-size: 0.85rem; color: var(--text-secondary); max-width: 90%; margin: 0 auto 30px auto; font-weight: 500; border-top: 1px solid var(--border-glass); padding-top: 15px; }
+
+        /* BOTÕES DE AÇÃO */
+        .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 40px; }
+        .btn-action {
+            background: var(--btn-bg); border: 1px solid var(--border-glass); border-radius: 16px; padding: 16px;
+            display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; overflow: hidden;
+        }
+        .btn-action i { font-size: 1.5rem; color: var(--accent-primary); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        
+        .btn-action:hover {
+            background: var(--accent-primary); border-color: transparent;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(184, 115, 51, 0.4); /* Glow Cobre */
+        }
+        .btn-action:hover i { color: var(--text-on-dark); transform: scale(1.2) translateY(-3px); }
+        .btn-action:hover span { color: var(--text-on-dark); }
+
+        /* HORÁRIOS */
+        .hours-section {
+            background: rgba(0,0,0,0.2); border: 1px solid var(--border-glass);
+            border-radius: 18px; padding: 20px; margin-bottom: 40px;
+        }
+        .hours-title { font-size: 0.9rem; font-weight: 800; color: var(--accent-primary); text-transform: uppercase; margin-bottom: 15px; letter-spacing: 1px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .hours-row { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border-glass); padding: 10px 0; font-size: 0.85rem; color: var(--text-secondary); }
+        .hours-row:last-child { border-bottom: none; }
+        .status-open { color: var(--concrete-dark); font-weight: 800; font-size: 0.7rem; background: var(--copper-primary); padding: 3px 8px; border-radius: 4px; }
+        .status-closed { color: var(--text-secondary); font-weight: 700; font-size: 0.7rem; opacity: 0.7; }
+
+        /* CARROSSEL SERVIÇOS */
+        .section-header { text-align: left; margin-bottom: 20px; padding-left: 15px; border-left: 4px solid var(--accent-primary); }
+        .section-header h3 { font-size: 1.2rem; font-weight: 900; color: var(--text-main); text-transform: uppercase; letter-spacing: 1px; }
+        
+        .carousel-container { position: relative; width: 100%; margin-bottom: 40px; }
+        .carousel-track-manual {
+            display: flex; gap: 15px; overflow-x: auto; scroll-behavior: smooth; padding-bottom: 15px;
+            -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        }
+        .carousel-track-manual::-webkit-scrollbar { display: none; }
+
+        .service-card {
+            min-width: 170px; height: 240px; border-radius: 16px; overflow: hidden; position: relative; border: 1px solid var(--border-glass); flex-shrink: 0;
+            cursor: pointer; background: var(--concrete-dark);
+        }
+        /* Efeito de Zoom Cinematográfico */
+        .service-card img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(40%) sepia(20%); transition: transform 0.6s ease, filter 0.6s ease; }
+        .service-card:hover img { transform: scale(1.1); filter: grayscale(0%) sepia(0%); }
+        .service-card:hover { border-color: var(--accent-primary); box-shadow: 0 8px 25px rgba(0,0,0,0.6); }
+        
+        .service-info { 
+            position: absolute; bottom: 0; left: 0; width: 100%; 
+            background: linear-gradient(to top, #000 30%, transparent); 
+            padding: 15px 12px; text-align: left; 
+        }
+        .service-info h4 { color: white; font-size: 0.95rem; margin-bottom: 5px; font-weight: 800; text-shadow: 1px 1px 4px black; }
+        .service-info span { color: var(--concrete-dark); font-size: 0.75rem; font-weight: 800; background: var(--copper-primary); padding: 4px 8px; border-radius: 4px; }
+
+        /* Navegação */
+        .nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 38px; height: 38px; border-radius: 50%;
+            background: rgba(0,0,0,0.5); color: var(--accent-primary); border: 2px solid var(--accent-primary);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; z-index: 5; backdrop-filter: blur(5px);
+        }
+        .nav-btn:hover { background: var(--accent-primary); color: var(--concrete-dark); transform: translateY(-50%) scale(1.1); border-color: transparent; }
+        .nav-left { left: 10px; }
+        .nav-right { right: 10px; }
+
+        /* EQUIPE */
+        .single-barber-container { display: flex; justify-content: center; margin-bottom: 40px; }
+        .team-card {
+            width: 100%; max-width: 300px; background: var(--btn-bg); border: 1px solid var(--border-glass);
+            border-radius: 20px; padding: 30px 25px; text-align: center; position: relative; 
+        }
+        .team-card:hover { transform: translateY(-5px); border-color: var(--accent-primary); box-shadow: 0 15px 35px rgba(0,0,0,0.4); }
+        .team-avatar { width: 110px; height: 110px; border-radius: 50%; margin-bottom: 15px; border: 3px solid var(--accent-primary); object-fit: cover; filter: grayscale(30%); transition: 0.4s; }
+        .team-card:hover .team-avatar { filter: grayscale(0%); transform: scale(1.05); border-color: var(--copper-light); }
+        .team-name { font-size: 1.2rem; font-weight: 900; color: var(--text-main); margin-bottom: 5px; }
+        .team-role { font-size: 0.8rem; color: var(--accent-primary); text-transform: uppercase; margin-bottom: 20px; letter-spacing: 2px; font-weight: 700; }
+        .team-social { display: flex; justify-content: center; gap: 15px; }
+        .team-social a {
+            width: 42px; height: 42px; border-radius: 50%; background: var(--icon-bg); color: var(--text-main);
+            display: flex; align-items: center; justify-content: center; font-size: 1.3rem; border: 1px solid var(--border-glass);
+        }
+        .team-social a:hover { background: var(--accent-primary); color: var(--concrete-dark); transform: translateY(-3px) rotate(360deg); border-color: transparent; }
+
+        /* FORMULÁRIO */
+        .schedule-form { background: var(--input-bg); border: 1px solid var(--border-glass); border-radius: 25px; padding: 30px 25px; margin-bottom: 40px; text-align: left; }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-size: 0.8rem; color: var(--accent-primary); margin-bottom: 8px; font-weight: 800; margin-left: 5px; text-transform: uppercase; letter-spacing: 1px; }
+        .form-input, .form-select {
+            width: 100%; padding: 14px 15px; border-radius: 12px; border: 1px solid var(--border-glass);
+            background: rgba(255,255,255,0.05); color: var(--text-main); font-size: 0.95rem; outline: none; appearance: none; font-weight: 600;
+        }
+        body.light-theme .form-input, body.light-theme .form-select { background: #ffffff; border: 1px solid #d0d0d0; color: #333; }
+        .form-input:focus, .form-select:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(184, 115, 51, 0.2); transform: scale(1.01); background: rgba(255,255,255,0.08); }
+        
+        /* ANIMAÇÃO PULSE NO BOTÃO DE AGENDAR */
+        @keyframes pulse-copper {
+            0% { box-shadow: 0 0 0 0 rgba(184, 115, 51, 0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(184, 115, 51, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(184, 115, 51, 0); }
+        }
+
+        .btn-schedule {
+            width: 100%; 
+            background: var(--copper-gradient); /* Gradiente Cobre */
+            color: var(--concrete-dark); font-weight: 900; padding: 18px; border: none; border-radius: 50px;
+            text-transform: uppercase; font-size: 1rem; cursor: pointer; margin-top: 10px;
+            box-shadow: 0 5px 20px rgba(184, 115, 51, 0.3); display: flex; align-items: center; justify-content: center; gap: 12px; letter-spacing: 1px;
+        }
+        .btn-schedule:hover { 
+            transform: scale(1.02); 
+            animation: pulse-copper 1.5s infinite;
+            filter: brightness(1.1); 
+        }
+
+        /* FAQ */
+        .faq-container { margin-bottom: 40px; text-align: left; }
+        .faq-item {
+            background: var(--btn-bg); border: 1px solid var(--border-glass);
+            border-radius: 15px; margin-bottom: 12px; overflow: hidden; transition: all 0.3s;
+        }
+        .faq-item:hover { border-color: var(--accent-primary); background: rgba(184, 115, 51, 0.05); }
+        .faq-question {
+            padding: 18px; font-size: 0.9rem; font-weight: 700; color: var(--text-main);
+            display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+        }
+        .faq-question i { color: var(--accent-primary); transition: transform 0.3s; }
+        .faq-answer {
+            max-height: 0; overflow: hidden; padding: 0 18px; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        .faq-item.active .faq-answer { max-height: 120px; padding-bottom: 18px; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+
+        /* FEEDBACK */
+        .carousel-wrapper { overflow: hidden; margin-bottom: 40px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+        .carousel-track-feedback { display: flex; gap: 15px; width: max-content; animation: scrollInfinite 45s linear infinite; }
+        .feedback-card {
+            width: 260px; background: var(--btn-bg); border: 1px solid var(--border-glass); border-radius: 20px;
+            padding: 25px; text-align: left; flex-shrink: 0; display: flex; flex-direction: column; justify-content: center;
+        }
+        .feedback-card:hover { border-color: var(--accent-primary); transform: translateY(-3px); background: rgba(184, 115, 51, 0.08); }
+        .stars { color: var(--star-color); font-size: 0.85rem; margin-bottom: 12px; }
+        .feedback-text { font-size: 0.9rem; font-style: italic; color: var(--text-main); margin-bottom: 12px; line-height: 1.5; opacity: 0.95; }
+        .feedback-author { font-size: 0.8rem; font-weight: 800; color: var(--accent-primary); text-transform: uppercase; letter-spacing: 1px; }
+        @keyframes scrollInfinite { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* CTA FINAL */
+        .cta-container { margin-top: 10px; margin-bottom: 30px; padding: 0 10px; }
+        .cta-box-final {
+            background: var(--copper-gradient);
+            border-radius: 30px; padding: 35px 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0, 0.5); cursor: pointer; transition: all 0.4s; text-decoration: none; display: block; position: relative; overflow: hidden;
+        }
+        .cta-box-final::before { content: ''; position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.2); z-index: 0; }
+        /* Efeito de brilho metálico passando */
+        .cta-box-final::after {
+            content: ''; position: absolute; top: -50%; left: -100%; width: 50%; height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.6), transparent);
+            transform: rotate(25deg); transition: 0.6s;
+        }
+        .cta-box-final:hover::after { left: 120%; }
+        
+        .cta-content { position: relative; z-index: 1; }
+        .cta-box-final:hover { transform: scale(1.03) translateY(-5px); box-shadow: 0 20px 50px rgba(184, 115, 51, 0.4); }
+        .cta-title { color: var(--concrete-dark); margin: 0; font-size: 1.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; }
+        .cta-sub { color: var(--concrete-dark); font-size: 1rem; margin: 8px 0 20px 0; font-weight: 700; opacity: 0.9; }
+        .cta-btn-inner {
+            background: var(--concrete-dark); color: var(--copper-primary); padding: 14px 38px; border-radius: 50px;
+            font-weight: 800; text-transform: uppercase; font-size: 0.95rem; display: inline-block; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* FOOTER */
+        .footer { border-top: 1px solid var(--border-glass); padding-top: 35px; margin-top: 25px; font-size: 0.75rem; color: var(--text-secondary); }
+        .footer-icons { display: flex; justify-content: center; gap: 25px; margin-bottom: 25px; }
+        .footer-icons a {
+            width: 55px; height: 55px; border-radius: 50%; background: var(--btn-bg); color: var(--text-main);
+            display: flex; align-items: center; justify-content: center; font-size: 1.6rem; border: 1px solid var(--border-glass); transition: 0.4s;
+        }
+        .footer-icons a:hover {
+            background: var(--accent-primary); color: var(--concrete-dark); transform: translateY(-5px) scale(1.1) rotate(15deg); box-shadow: 0 0 25px rgba(184, 115, 51, 0.6); border-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-card">
+        <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-sun"></i></button>
+
+        <div class="profile-section">
+            <img src="./Gemini_Generated_Image_ptqa5kptqa5kptqa.png" alt="Logo Distrito 6.1 Barbearia" class="profile-img">
+            <h1>Distrito 6.1</h1>
+            <h2>Barbearia</h2>
+            <p class="bio-text">O ponto de encontro do estilo clássico com a atitude moderna.</p>
+        </div>
+
+        <div class="action-grid">
+            <a href="https://wa.me/5511999999999" class="btn-action"><i class="fab fa-whatsapp"></i> <span>Agendar</span></a>
+            <a href="#" class="btn-action"><i class="fas fa-location-arrow"></i> <span>Como Chegar</span></a>
+        </div>
+
+        <div class="hours-section">
+            <div class="hours-title"><i class="far fa-clock"></i> Horário de Funcionamento</div>
+            <div class="hours-row"><span>Segunda - Sexta</span><span>09:00 - 20:00 <span class="status-open">ABERTO</span></span></div>
+            <div class="hours-row"><span>Sábado</span><span>09:00 - 19:00</span></div>
+            <div class="hours-row"><span>Domingo</span><span class="status-closed">FECHADO</span></div>
+        </div>
+
+        <div class="section-header"><h3>Nossos Serviços</h3></div>
+        <div class="carousel-container">
+            <div class="nav-btn nav-left" onclick="scrollServices(-1)"><i class="fas fa-chevron-left"></i></div>
+            
+            <div class="carousel-track-manual" id="servicesTrack">
+                <div class="service-card"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=2070&auto=format&fit=crop"><div class="service-info"><h4>Corte do Distrito</h4><span>R$ 60,00</span></div></div>
+                <div class="service-card"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=2074&auto=format&fit=crop"><div class="service-info"><h4>Barba Lenhador</h4><span>R$ 50,00</span></div></div>
+                <div class="service-card"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=2070&auto=format&fit=crop"><div class="service-info"><h4>Combo Completo</h4><span>R$ 100,00</span></div></div>
+                <div class="service-card"><img src="https://images.unsplash.com/photo-1503951914875-452162b7f304?q=80&w=2070&auto=format&fit=crop"><div class="service-info"><h4>Acabamento</h4><span>R$ 30,00</span></div></div>
+            </div>
+
+            <div class="nav-btn nav-right" onclick="scrollServices(1)"><i class="fas fa-chevron-right"></i></div>
+        </div>
+
+        <div class="section-header"><h3>O Mestre</h3></div>
+        <div class="single-barber-container">
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1618077360395-f3068be8e001?q=80&w=2080&auto=format&fit=crop" class="team-avatar">
+                <div class="team-name">Mestre do Distrito</div>
+                <div class="team-role">Head Barber</div>
+                <div class="team-social">
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/5511999999999" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 30px;"><h3>Agendamento Rápido</h3></div>
+        <div class="schedule-form">
+            <div class="form-group"><label class="form-label">Seu Nome</label><input type="text" id="clientName" class="form-input" placeholder="Ex: Carlos Eduardo"></div>
+            <div class="form-group"><label class="form-label">Serviço Desejado</label><select id="serviceSelect" class="form-select"><option value="" disabled selected>Selecione...</option><option value="Corte do Distrito">Corte do Distrito</option><option value="Barba Lenhador">Barba Lenhador</option><option value="Combo Completo">Combo Completo</option></select></div>
+            <div class="form-group"><label class="form-label">Profissional</label><select id="barberSelect" class="form-select"><option value="Mestre do Distrito">Mestre do Distrito</option></select></div>
+            
+            <button onclick="agendarWhatsApp()" class="btn-schedule"><i class="fab fa-whatsapp"></i> Consultar Disponibilidade</button>
+        </div>
+
+        <div class="section-header"><h3>Dúvidas Frequentes</h3></div>
+        <div class="faq-container">
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Preciso agendar horário? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Sim, recomendamos o agendamento para garantir seu atendimento sem espera.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Aceitam cartão de crédito? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Aceitamos todas as principais bandeiras de cartão (débito e crédito), PIX e dinheiro.</div>
+            </div>
+        </div>
+
+        <div class="section-header"><h3>O que dizem</h3></div>
+        <div class="carousel-wrapper">
+            <div class="carousel-track-feedback">
+                <div class="feedback-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="feedback-text">"A melhor barbearia da cidade. O ambiente é incrível e o corte impecável."</p><span class="feedback-author">- Rafael N.</span></div>
+                <div class="feedback-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="feedback-text">"Atendimento de primeira classe. Virei cliente fiel do Distrito."</p><span class="feedback-author">- Marcos Paulo</span></div>
+                <div class="feedback-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="feedback-text">"A melhor barbearia da cidade. O ambiente é incrível e o corte impecável."</p><span class="feedback-author">- Rafael N.</span></div>
+            </div>
+        </div>
+
+        <div class="cta-container">
+            <a href="#clientName" class="cta-box-final">
+                <div class="cta-content">
+                    <h2 class="cta-title">Visual Novo?</h2>
+                    <p class="cta-sub">Garanta seu horário no Distrito 6.1.</p>
+                    <div class="cta-btn-inner">Reservar Agora</div>
+                </div>
+            </a>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <p>© 2026 Distrito 6.1 Barbearia.</p>
+            <p style="margin-top:8px; opacity:0.6; font-size:0.65rem; letter-spacing: 1px;">Developed by Coutinho Tech</p>
+        </footer>
+    </div>
+
+    <script>
+        // TEMA
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.querySelector('.theme-toggle i');
+            body.classList.toggle('light-theme');
+            if(body.classList.contains('light-theme')){
+                icon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', 'light');
+            } else {
+                icon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+        if(localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-theme');
+            document.querySelector('.theme-toggle i').classList.replace('fa-sun', 'fa-moon');
+        }
+
+        // AGENDAMENTO
+        function agendarWhatsApp() {
+            const nome = document.getElementById('clientName').value;
+            const servico = document.getElementById('serviceSelect').value;
+            const barbeiro = document.getElementById('barberSelect').value;
+
+            if(!nome || !servico) { alert("Por favor, preencha seu nome e o serviço desejado."); return; }
+
+            const mensagem = `Olá! Gostaria de agendar no Distrito 6.1.%0A%0A*Cliente:* ${nome}%0A*Serviço:* ${servico}%0A*Profissional:* ${barbeiro}%0A%0AQual a disponibilidade de horários?`;
+            const telefone = "5511999999999"; 
+
+            window.open(`https://wa.me/${telefone}?text=${mensagem}`, '_blank');
+        }
+
+        // CARROSSEL MANUAL
+        function scrollServices(direction) {
+            const track = document.getElementById('servicesTrack');
+            const scrollAmount = 185; 
+            track.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        }
+
+        // FAQ
+        function toggleFaq(element) {
+            element.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
